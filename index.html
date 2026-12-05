@@ -1,0 +1,429 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Site Energtech</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a solar company's landing page, confident and warm, not loud
+   IDEA one day of a rooftop: dawn lights the panels, energy runs into the house, the windows stay lit at night
+   PICTURE a full-bleed SVG scene of an Oeste-SC house at dawn; panels ignite one by one, a current flows to the meter
+   COLOUR night #0b0d12 and dawn sky, brand yellow #FFC107 leading, white, field green for the hills; light sections white/ink
+   TYPE Barlow Condensed 800 (the CRM's own display face) + Barlow
+   LAYOUT laptop: headline in the open sky on the left, house on the right; phone: headline, then the scene in its own box */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1116);--ink:light-dark(#12141a,#eef0f4);--soft:light-dark(#5a5f6b,#a7adba);--line:light-dark(#e4e6ea,#262a33);--card:light-dark(#f6f6f3,#171a21);--sol:#FFC107;--sol2:#ff9f1c;--noite:#0b0d12;--verde:light-dark(#1f7a4a,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px);max-width:18ch}
+h3{font-size:24px}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:700 17px Barlow,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-sol{background:var(--sol);color:#14110a}
+.btn-sol:hover{background:#ffd34d}
+.btn-out{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(0,0,0,.15)}
+.btn-out:hover{border-color:var(--sol);color:var(--sol)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+/* topo */
+.topo{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(env(safe-area-inset-top,0px) + 18px) max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px))}
+.topo .in{display:flex;align-items:center;gap:24px;color:#fff}
+.marca{display:flex;align-items:center;gap:10px;font:800 26px 'Barlow Condensed',sans-serif;text-decoration:none}
+.marca img{display:block;height:clamp(38px,4vw,50px);width:auto}
+.menu{display:flex;gap:22px;margin-left:auto;font-weight:500}
+.menu a{text-decoration:none;opacity:.85}.menu a:hover{opacity:1;color:var(--sol)}
+.topo .btn{min-height:42px;padding:0 18px;font-size:15px;margin-left:auto}@media(min-width:901px){.menu+.btn{margin-left:0}}
+/* hero */
+.hero{position:relative;background:var(--noite);color:#fff;min-height:min(100svh,880px);display:flex;align-items:center;overflow:hidden}
+.cena{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;z-index:2;padding:120px max(5vw,16px) 64px;max-width:1240px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(40px,4.6vw,70px);max-width:12ch;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero h1 b{color:var(--sol);font-weight:800}
+.hero p{font-size:clamp(18px,1.6vw,21px);max-width:31ch;margin-top:20px;color:#dfe3ea}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.numeros{display:grid;grid-template-columns:repeat(3,max-content);gap:18px 36px;margin-top:40px}
+.numeros b{display:block;font:800 clamp(30px,3vw,40px)/1 'Barlow Condensed',sans-serif;color:var(--sol);white-space:nowrap}
+.numeros span{font-size:15px;color:#c4cad6}
+/* simulador */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.sim .lead{color:var(--soft);margin-top:14px;max-width:44ch}
+.regua{margin-top:34px}
+.regua label{font-weight:700;display:block}
+.regua output{display:block;font:800 clamp(48px,6vw,72px)/1 'Barlow Condensed',sans-serif;margin:6px 0 10px;white-space:nowrap}
+input[type=range]{width:100%;height:44px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--sol) var(--p,30%),var(--line) var(--p,30%))}
+input[type=range]::-moz-range-track{height:10px;border-radius:9px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:10px;border-radius:9px;background:var(--sol)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--sol);margin-top:-10px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--sol)}
+.marcas{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.extra{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:26px}
+.extra legend,.extra label{font-weight:700;font-size:15px;padding:0}
+.extra fieldset{border:0;margin:0;padding:0}
+.padrao{display:flex;margin-top:6px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.padrao label{flex:1;font-weight:500}
+.padrao input{position:absolute;opacity:0}
+.padrao span{display:grid;place-items:center;min-height:46px;cursor:pointer;font-size:16px}
+.padrao input:checked+span{background:var(--sol);color:#14110a;font-weight:700}
+.padrao input:focus-visible+span{outline:3px solid var(--sol);outline-offset:-3px}
+.extra .cosip{display:grid;gap:6px}
+.extra .cosip input{font:16px Barlow,sans-serif;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink);width:100%}
+.extra small{grid-column:1/-1;color:var(--soft);font-size:13px}
+.res{background:var(--noite);color:#fff;border-radius:24px;padding:clamp(24px,3vw,36px);display:grid;gap:22px}
+.barras{display:grid;gap:12px}
+.barra{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px;color:#c4cad6}
+.barra i{display:block;height:30px;border-radius:8px;background:#3a3f4b;transition:width .5s ease}
+.barra:last-child i{background:var(--sol)}
+.barra b{color:#fff;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.grande{border-top:1px solid #2a2f3a;padding-top:20px}
+.grande span{color:#c4cad6;font-size:15px}
+.grande b{display:block;font:800 clamp(44px,5.5vw,68px)/1 'Barlow Condensed',sans-serif;color:var(--sol);white-space:nowrap}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mini div{background:#171b24;border-radius:14px;padding:12px 14px}
+.mini b{display:block;font:800 26px/1.1 'Barlow Condensed',sans-serif;white-space:nowrap}
+.mini span{font-size:13px;color:#aab1bf}
+.obs{font-size:13px;color:#9aa1ae}
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px;counter-reset:p}
+.passo{border-top:4px solid var(--sol);padding-top:16px}
+.passo svg{width:52px;height:52px;display:block;margin-bottom:10px}
+.passo p{color:var(--soft);font-size:16px;margin-top:6px}
+/* seguro */
+.seguro{background:#0f3d2a;color:#fff}
+.seg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.selo{display:inline-block;background:var(--sol);color:#14110a;font-weight:700;border-radius:999px;padding:6px 16px;font-size:15px;margin-bottom:18px}
+.seguro .lead{color:#cfe6d9;margin-top:16px;max-width:42ch}
+.cobre{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.cobre li{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.cobre li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--sol) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2314110a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.lucro{margin-top:22px;background:rgba(255,255,255,.08);border-radius:16px;padding:18px 20px;color:#e3f0e8}
+.lucro b{color:var(--sol)}
+/* pós-venda */
+.pos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card .ic{width:46px;height:46px;border-radius:12px;background:var(--sol);display:grid;place-items:center;margin-bottom:14px}
+.card p{color:var(--soft);margin-top:8px;font-size:16px}
+.garantias{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:16px;margin-top:28px}
+.garantias div{border-left:4px solid var(--sol);padding:4px 0 4px 16px}
+.garantias b{display:block;font:800 40px/1 'Barlow Condensed',sans-serif;white-space:nowrap}
+.garantias span{color:var(--soft);font-size:15px}
+/* cidades */
+.cidades{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.cidades span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:500;white-space:nowrap}
+.cidades span.uf{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-weight:700;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--sol2);font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin-top:10px}
+/* contato */
+.contato{background:var(--noite);color:#fff}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ct .lead{color:#c4cad6;margin-top:14px;max-width:38ch}
+.form{display:grid;gap:14px;background:#151922;border-radius:24px;padding:clamp(22px,3vw,32px)}
+.form label{font-weight:700;font-size:15px;display:grid;gap:6px}
+.form input{font:16px Barlow,sans-serif;min-height:50px;border-radius:12px;border:1px solid #3a4150;background:#0e1118;color:#fff;padding:0 14px;width:100%}
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ok{background:#173528;border-radius:14px;padding:16px;color:#d9f2e4}
+.ok a{color:var(--sol);font-weight:700}
+.canais{display:grid;gap:10px;margin-top:28px;font-size:18px}
+.canais b{color:var(--sol)}
+footer{background:#07080b;color:#9aa1ae;font-size:15px}
+footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer b{color:#fff}
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+/* abertura: foto do anoitecer, o dia nasce por cima, brilho percorre os painéis */
+.cena{position:absolute;inset:0;overflow:hidden}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.dia{opacity:0}
+.brilho{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+.veu{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,10,24,.72) 0%,rgba(6,10,24,.45) 38%,rgba(6,10,24,0) 62%)}
+/* híbrido */
+.hib{background:#0b0d12;color:#fff}
+.hb{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:stretch}
+.hb-foto{position:relative;border-radius:24px;overflow:hidden;min-height:360px;background:#141822}
+.hb-foto img{position:absolute;inset:0}
+.hb-foto img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;display:block}
+.hb-foto .tag{position:absolute;left:16px;bottom:16px;background:rgba(11,13,18,.82);border:1px solid rgba(255,193,7,.5);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px}
+.hb-foto .tag b{color:var(--sol)}
+.hib .lead{color:#c4cad6;margin-top:14px;max-width:44ch}
+.modos{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.modos button{font:700 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #3a4150;background:transparent;color:#fff;cursor:pointer}
+.modos button[aria-pressed=true]{background:var(--sol);color:#14110a;border-color:var(--sol)}
+.fluxo{margin-top:18px;background:#141822;border-radius:18px;padding:18px}
+.fluxo svg{width:100%;height:auto;display:block}
+.fluxo p{color:#d7dce5;margin-top:10px;font-size:16px;min-height:3.2em}
+.fx{stroke:#3a4150;stroke-width:4;fill:none;stroke-linecap:round}
+.fx.on{stroke:var(--sol);stroke-dasharray:8 10;animation:flui 1s linear infinite}
+@keyframes flui{to{stroke-dashoffset:-36}}
+@media (prefers-reduced-motion:reduce){.fx.on{animation:none}}
+.para{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.para span{border:1px solid #3a4150;border-radius:999px;padding:6px 14px;font-size:15px;color:#d7dce5}
+@media(max-width:900px){.hb{grid-template-columns:minmax(0,1fr)}.hb-foto{min-height:0;aspect-ratio:16/11}}
+@media(max-width:900px){.menu{display:none}.sim,.seg,.faq,.ct{grid-template-columns:minmax(0,1fr)}.passos{grid-template-columns:repeat(2,minmax(0,1fr))}.pos{grid-template-columns:minmax(0,1fr)}footer .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero{flex-direction:column;align-items:stretch}.hero .txt{padding:92px max(5vw,16px) 12px}.cena{position:relative;inset:auto;order:2;aspect-ratio:4/3;width:100%}.foto{object-position:72% 60%}.brilho{display:none}.veu{background:linear-gradient(180deg,var(--noite) 0%,rgba(11,13,18,0) 22%)}.hero{min-height:0}.hero .txt{order:1}.numeros{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.numeros b{font-size:28px}.topo .btn span{display:none}.numeros{margin-top:32px}}
+@media(max-width:560px){.passos,.cobre,.dois,.mini{grid-template-columns:minmax(0,1fr)}.mini{grid-template-columns:repeat(3,minmax(0,1fr))}.barra{grid-template-columns:6em minmax(0,1fr) auto}}
+</style>
+
+<header class="topo"><div class="in">
+  <a class="marca" href="#inicio"><img src="logo.png" alt="Energtech Engenharia Solar" width="210" height="53"></a>
+  <nav class="menu"><a href="#simulador">Simulador</a><a href="#como">Como funciona</a><a href="#hibrido">Híbrido</a><a href="#seguro">Seguro e pós-venda</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="btn btn-sol" href="https://wa.me/5549991825362"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#14110a" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z"/></svg><span>Falar no WhatsApp</span></a>
+</div></header>
+
+<section class="hero" id="inicio">
+  <div class="cena" id="cena" aria-hidden="true">
+    <picture><source media="(max-width:700px)" srcset="noite-m.jpg"><img class="foto" src="noite.jpg" alt="" fetchpriority="high"></picture>
+    <picture><source media="(max-width:700px)" srcset="dia-m.jpg"><img class="foto dia" id="fotoDia" src="dia.jpg" alt=""></picture>
+    <svg class="brilho" viewBox="0 0 1920 1084" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <clipPath id="cpPainel"><polygon points="1030,428 1528,335 1416,436 890,514"/></clipPath>
+        <linearGradient id="gVarre" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6d0" stop-opacity="0"/><stop offset=".5" stop-color="#ffe9a3" stop-opacity=".85"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g clip-path="url(#cpPainel)"><rect id="varre" x="700" y="300" width="220" height="260" fill="url(#gVarre)" transform="skewX(-25)" opacity="0"/></g>
+    </svg>
+    <div class="veu"></div>
+  </div>
+  <div class="txt">
+    <h1>Sua conta de luz <b>quase zerada</b>, com pós-venda de verdade.</h1>
+    <p>Projeto de engenharia, homologação na Celesc e RGE, instalação com equipe própria e 6 meses de Seguro Premium incluso.</p>
+    <div class="acoes"><a class="btn btn-sol" href="#simulador">Simular minha economia</a><a class="btn btn-out" href="https://wa.me/5549991825362">Falar no WhatsApp</a></div>
+    <div class="numeros">
+      <div><b>R$ 2 milhões</b><span>em sistemas vendidos</span></div>
+      <div><b>Desde 2021</b><span>no Oeste de SC, RS e PR</span></div>
+      <div><b>CREA-SC</b><span>engenheiro responsável em cada projeto</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="simulador"><div class="in sim">
+  <div>
+    <h2>Quanto você economizaria por mês?</h2>
+    <p class="lead">Arraste até o valor médio da sua conta. A simulação é uma estimativa; na proposta usamos o histórico da sua fatura.</p>
+    <div class="regua">
+      <label for="conta">Minha conta de luz por mês</label>
+      <output id="contaTxt">R$ 450</output>
+      <input type="range" id="conta" min="150" max="3000" step="10" value="450">
+      <div class="marcas"><span>R$ 150</span><span>R$ 3.000</span></div>
+    </div>
+    <div class="extra">
+      <fieldset><legend>Padrão de entrada</legend>
+        <div class="padrao"><label><input type="radio" name="padrao" id="pMono" value="30"><span>Mono</span></label><label><input type="radio" name="padrao" id="pBi" value="50" checked><span>Bi</span></label><label><input type="radio" name="padrao" id="pTri" value="100"><span>Tri</span></label></div>
+      </fieldset>
+      <label class="cosip">Iluminação pública (R$)<input id="cosip" inputmode="decimal" value="20"></label>
+      <small>Os dois aparecem na sua fatura: o padrão (monofásico, bifásico ou trifásico) no topo e a iluminação pública (COSIP) nos itens.</small>
+    </div>
+  </div>
+  <div class="res" aria-live="polite">
+    <div class="barras">
+      <div class="barra"><span>Hoje</span><i id="bHoje"></i><b id="vHoje"></b></div>
+      <div class="barra"><span>Com energia solar</span><i id="bSolar"></i><b id="vSolar"></b></div>
+    </div>
+    <div class="grande"><span>Economia estimada por mês</span><b id="vEco"></b></div>
+    <div class="mini">
+      <div><b id="vAnos"></b><span>em 25 anos</span></div>
+      <div><b id="vMod"></b><span>módulos de 620 W</span></div>
+      <div><b id="vArea"></b><span>de telhado</span></div>
+    </div>
+    <a class="btn btn-sol" id="simWa" href="https://wa.me/5549991825362">Quero a proposta com esses números</a>
+    <p class="obs">Estimativa com tarifas Celesc 2026 e sistema instalado junto ao consumo: a conta com solar inclui a taxa mínima do seu padrão, o uso da rede sobre a energia compensada e a iluminação pública. Não inclui reajustes da tarifa, que aumentam a economia.</p>
+  </div>
+</div></section>
+
+<section class="band" id="como" style="background:var(--card)"><div class="in">
+  <h2>Do orçamento à energia ligada, a gente cuida de tudo</h2>
+  <div class="passos">
+    <div class="passo"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="10" y="6" width="32" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 17h18M17 25h18M17 33h10" stroke="#ff9f1c" stroke-width="3" stroke-linecap="round"/></svg><h3>Sua fatura</h3><p>Mande uma foto da conta pelo WhatsApp. Lemos o histórico de consumo de 12 meses.</p></div>
+    <div class="passo"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M6 40l12-24h28L34 40z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M20 16l-6 24M32 16l-6 24M10 28h30" stroke="#ff9f1c" stroke-width="3"/></svg><h3>Projeto</h3><p>Dimensionamento de engenharia, proposta em reais e as formas de pagamento que cabem no seu bolso.</p></div>
+    <div class="passo"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 44h36M14 44V22l12-10 12 10v22" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M22 44V32h8v12" stroke="#ff9f1c" stroke-width="3" fill="none"/></svg><h3>Instalação</h3><p>Equipe própria, material elétrico dimensionado para cada inversor e obra limpa.</p></div>
+    <div class="passo"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M28 12l-9 16h8l-3 12 10-17h-8z" fill="#ff9f1c"/></svg><h3>Homologação</h3><p>Cuidamos de todo o processo na distribuidora até a troca do medidor e o sistema gerando.</p></div>
+  </div>
+</div></section>
+
+<section class="band hib" id="hibrido"><div class="in hb">
+  <div class="hb-foto"><img src="hibrido.jpg" alt="Casa iluminada à noite com energia solar" loading="lazy" onerror="this.onerror=null;this.src='noite.jpg'"><div class="tag">Falta de luz na rua? <b>Aqui continua aceso.</b></div></div>
+  <div>
+    <span class="selo">Sistema híbrido com bateria</span>
+    <h2>Energia solar que não apaga quando a rede cai</h2>
+    <p class="lead">O inversor híbrido trabalha com os painéis, a bateria e a rede ao mesmo tempo. Quando a luz da distribuidora cai, a bateria assume sozinha as cargas que você escolher.</p>
+    <div class="modos" role="group" aria-label="Como o sistema híbrido funciona">
+      <button type="button" data-m="dia" aria-pressed="true">De dia</button>
+      <button type="button" data-m="noite" aria-pressed="false">À noite</button>
+      <button type="button" data-m="falta" aria-pressed="false">Falta de luz</button>
+    </div>
+    <div class="fluxo">
+      <svg viewBox="0 0 400 150" aria-hidden="true">
+        <path class="fx" id="fxSol" d="M70 40 H170"/><path class="fx" id="fxCasa" d="M230 75 H330"/>
+        <path class="fx" id="fxBat" d="M200 105 V125 H120"/><path class="fx" id="fxRede" d="M200 45 V25 H300"/>
+        <g font-family="Barlow,sans-serif" font-size="13" fill="#c4cad6" text-anchor="middle">
+          <rect x="10" y="22" width="60" height="36" rx="6" fill="#1d2433" stroke="#FFC107"/><text x="40" y="45" fill="#fff">Painéis</text>
+          <rect x="170" y="45" width="60" height="60" rx="10" fill="#f3f3f0"/><text x="200" y="72" fill="#14110a" font-weight="700">Inversor</text><text x="200" y="88" fill="#14110a">híbrido</text>
+          <rect x="330" y="57" width="60" height="36" rx="6" fill="#1d2433" stroke="#6b7385"/><text x="360" y="80" fill="#fff">Casa</text>
+          <rect x="60" y="108" width="60" height="36" rx="6" fill="#1d2433" stroke="#5fd39a"/><text x="90" y="131" fill="#fff">Bateria</text>
+          <rect x="300" y="8" width="60" height="36" rx="6" fill="#1d2433" stroke="#6b7385"/><text x="330" y="31" fill="#fff" id="txRede">Rede</text>
+        </g>
+      </svg>
+      <p id="fxTxt"></p>
+    </div>
+    <div class="para"><span>Aviários e ordenha</span><span>Bombas e irrigação</span><span>Freezers e câmaras frias</span><span>Home office</span><span>Quem sofre com quedas de luz</span></div>
+    <div class="acoes"><a class="btn btn-sol" href="https://wa.me/5549991825362?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20sistema%20h%C3%ADbrido%20com%20bateria.">Quero um sistema híbrido</a></div>
+  </div>
+</div></section>
+
+<section class="band seguro" id="seguro"><div class="in seg">
+  <div>
+    <span class="selo">Novo · Energtech + Aliança Renovável</span>
+    <h2>6 meses de Seguro Premium inclusos em cada projeto</h2>
+    <p class="lead">Seu sistema protegido pelo valor integral desde o primeiro dia, sem você pagar nada a mais por esses 6 meses.</p>
+    <div class="lucro"><b>Lucros cessantes:</b> se o sistema ficar parado em reparo por mais de 10 dias, o seguro paga uma indenização diária a partir do 11º dia, por até 60 dias, para compensar a energia que deixou de gerar.</div>
+  </div>
+  <ul class="cobre">
+    <li>Incêndio e explosão</li><li>Impacto de veículos</li>
+    <li>Vendaval</li><li>Queda de objetos</li>
+    <li>Granizo</li><li>Roubo ou furto qualificado</li>
+    <li>Furacão e ciclone</li><li>Raio e danos elétricos</li>
+  </ul>
+</div></section>
+
+<section class="band" id="pos"><div class="in">
+  <h2>Pós-venda de verdade: a mesma equipe que instala, cuida</h2>
+  <div class="pos">
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#14110a"/></svg></div><h3>Manutenção elétrica</h3><p>Revisão de quadro, proteções, conexões e inversor, feita por equipe própria e com responsável técnico.</p></div>
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20l3-12h4l3 12M12 3v5" stroke="#14110a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div><h3>Limpeza dos módulos</h3><p>Módulos limpos geram mais. Agendamos a limpeza e avisamos quando chega a hora.</p></div>
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 7-9" stroke="#14110a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Acompanhamento</h3><p>Conferimos a geração e falamos com você se algo sair do normal, antes de virar prejuízo.</p></div>
+  </div>
+  <div class="garantias">
+    <div><b>12 anos</b><span>de garantia dos módulos</span></div>
+    <div><b>10 anos</b><span>de garantia do inversor</span></div>
+    <div><b>1 ano</b><span>de garantia dos serviços</span></div>
+    <div><b>6 meses</b><span>de Seguro Premium</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="in">
+  <h2>Onde já tem sistema Energtech gerando</h2>
+  <div class="cidades">
+    <span class="uf">SC</span><span>Quilombo</span><span>Xanxerê</span><span>Coronel Freitas</span><span>Formosa do Sul</span><span>Serra Alta</span><span>Sul Brasil</span>
+    <span class="uf">RS</span><span>Aratiba</span><span>Erechim</span>
+    <span class="uf">PR</span><span>Vitorino</span>
+  </div>
+</div></section>
+
+<section class="band" id="duvidas"><div class="in faq">
+  <div><h2>Dúvidas que todo mundo tem</h2></div>
+  <div>
+    <details open><summary>Como posso pagar?</summary><p>À vista, entrada mais parcelas no boleto, cartão de crédito ou financiamento (Caixa, Sicoob e linhas rurais). Mostramos as opções lado a lado na proposta.</p></details>
+    <details><summary>Como o sistema funciona?</summary><p>Durante o dia, os painéis geram energia e a casa usa na hora o que precisa. O que sobra vai para a rede da distribuidora e vira créditos na sua conta, que podem ser usados em até 5 anos: à noite, em dias nublados e nos meses de menos sol.</p></details>
+    <details><summary>Quando falta energia, o sistema continua funcionando?</summary><p>No sistema ligado à rede, não. Quando a luz da distribuidora cai, o inversor desliga sozinho em segundos. É uma proteção obrigatória, para não mandar energia para a rede enquanto os eletricistas trabalham nela. Quando a luz volta, o sistema religa automaticamente. Para ter energia mesmo na falta da rede, existe o sistema híbrido, com baterias, que também projetamos e instalamos.</p></details>
+    <details><summary>Atendem propriedade rural?</summary><p>Sim: aviários, suinocultura, ordenha e irrigação, com projeto conforme a classe rural da sua fatura. Para agricultores familiares enquadrados no Pronaf, o Pronaf Bioeconomia financia energia solar com juros de até 2% ao ano e até 10 anos para pagar, com carência de até 3 anos, até R$ 250 mil. As condições dependem do enquadramento e da aprovação do banco; ajudamos você com a documentação.</p></details>
+    <details><summary>A conta zera de vez?</summary><p>Fica uma parte pequena: a taxa mínima da distribuidora e encargos de uso da rede. A proposta mostra esse valor em reais antes de você decidir.</p></details>
+    <details><summary>Quem faz a instalação?</summary><p>Equipe própria da Energtech, com engenheiro eletricista responsável (CREA-SC 171497-7) em todos os projetos.</p></details>
+  </div>
+</div></section>
+
+<section class="band contato" id="contato"><div class="in ct">
+  <div>
+    <h2>Receba sua proposta pelo WhatsApp</h2>
+    <p class="lead">Preencha e toque em enviar: a conversa abre no WhatsApp com seus dados prontos. Atendimento de segunda a sexta, das 8h às 18h.</p>
+    <div class="canais"><span>WhatsApp <b>(49) 99182-5362</b></span><span>contato@energtechenergia.com.br</span><span>Instagram @energtechengenharia</span></div>
+  </div>
+  <form class="form" id="form">
+    <label>Nome<input id="fNome" required autocomplete="name"></label>
+    <div class="dois"><label>Cidade<input id="fCidade" required></label><label>Conta de luz (R$)<input id="fConta" inputmode="decimal" placeholder="450"></label></div>
+    <button class="btn btn-sol" type="submit">Enviar pelo WhatsApp</button>
+    <div class="ok" id="ok" hidden></div>
+  </form>
+</div></section>
+
+<footer class="band"><div class="in">
+  <div><img src="logo.png" alt="Energtech" style="height:44px;width:auto;display:block;margin-bottom:12px"><b>Energtech Energia Solar Ltda</b><br>CNPJ 40.297.488/0001-85<br>Eng. eletricista responsável CREA-SC 171497-7</div>
+  <div><b>Quilombo / SC</b><br>Av. Coronel Ernesto Bertaso, 1261, Centro<br><b>Aratiba / RS</b><br>Rua ITA, Centro</div>
+  <div><b>Atendimento</b><br>(49) 99182-5362<br>contato@energtechenergia.com.br<br>energtechsolar.com.br</div>
+</div></footer>
+
+<a class="wa" href="https://wa.me/5549991825362" aria-label="Falar no WhatsApp"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.4.1.1.1.7-.1 1.3z"/></svg></a>
+
+<script>
+{
+const NS = 'http://www.w3.org/2000/svg', WA = 'https://wa.me/5549991825362';
+const R = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+// abertura: começa no anoitecer, o dia nasce (2,6 s), o brilho percorre os painéis;
+// ao rolar, volta ao anoitecer com a casa acesa
+const dia = document.getElementById('fotoDia'), varre = document.getElementById('varre'), hero = document.getElementById('inicio');
+const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let intro = parado ? 1 : 0;
+const suave = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+function pintar() {
+  const rol = innerWidth <= 700 ? 0 : Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * .75)));
+  dia.style.opacity = (intro * (1 - rol)).toFixed(3);
+}
+function varrer() {
+  if (parado) return;
+  const t0 = performance.now(), D = 1600;
+  const passo = now => { const t = Math.min(1, (now - t0) / D);
+    varre.setAttribute('x', 700 + t * 1100); varre.setAttribute('opacity', Math.sin(t * Math.PI).toFixed(3));
+    if (t < 1) requestAnimationFrame(passo); };
+  requestAnimationFrame(passo);
+}
+if (!parado) {
+  const t0 = performance.now() + 500, D = 2600;
+  const passo = now => { const t = Math.min(1, Math.max(0, (now - t0) / D)); intro = suave(t); pintar();
+    if (t < 1) requestAnimationFrame(passo); else { varrer(); setInterval(varrer, 7000); } };
+  requestAnimationFrame(passo);
+}
+addEventListener('scroll', pintar, { passive: true }); pintar();
+// simulador
+const el = id => document.getElementById(id);
+const conta = el('conta');
+function simular() {
+  // calibrado com faturas Celesc 2026 (bifásico residencial e monofásico rural, geração junto à carga):
+  // tarifa cheia com tributos ≈ R$ 0,85/kWh; com solar paga a taxa mínima (30/50/100 kWh) cheia,
+  // o uso da rede (Fio B) ≈ R$ 0,07 por kWh compensado e a iluminação pública
+  const TARIFA = 0.85, FIOB = 0.07;
+  const disp = +(document.querySelector('input[name=padrao]:checked') || { value: 50 }).value;
+  const cosip = Math.max(0, Math.min(200, parseFloat(String(el('cosip').value).replace(',', '.')) || 0));
+  const v = +conta.value, kwh = Math.max(0, v - cosip) / TARIFA;
+  const comp = Math.max(0, kwh - disp);
+  const depois = Math.min(v, disp * TARIFA + comp * FIOB + cosip), eco = v - depois;
+  const kwp = kwh / 118, mods = Math.ceil(kwp * 1000 / 620), area = mods * 2.8;
+  conta.style.setProperty('--p', ((v - 150) / (3000 - 150) * 100) + '%');
+  el('contaTxt').textContent = R(v);
+  el('vHoje').textContent = R(v); el('vSolar').textContent = R(depois);
+  el('bHoje').style.width = '100%'; el('bSolar').style.width = Math.max(4, depois / v * 100) + '%';
+  el('vEco').textContent = R(eco);
+  el('vAnos').textContent = 'R$ ' + (eco * 12 * 25 / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 0 }) + ' mil';
+  el('vMod').textContent = mods; el('vArea').textContent = Math.round(area) + ' m²';
+  el('simWa').href = WA + '?text=' + encodeURIComponent(`Olá! Simulei no site: minha conta de luz é de cerca de ${R(v)} por mês. Quero uma proposta de energia solar.`);
+}
+conta.addEventListener('input', simular); el('cosip').addEventListener('input', simular);
+document.querySelectorAll('input[name=padrao]').forEach(r => r.addEventListener('change', simular)); simular();
+// híbrido: os três modos acendem os caminhos da energia
+const MODOS = {
+  dia: { on: ['fxSol', 'fxCasa', 'fxBat', 'fxRede'], t: 'Os painéis abastecem a casa, carregam a bateria e o que sobra vai para a rede como crédito.' },
+  noite: { on: ['fxBat', 'fxCasa'], t: 'À noite a bateria abastece a casa. Quando ela chega ao limite programado, a rede assume, usando seus créditos.' },
+  falta: { on: ['fxSol', 'fxBat', 'fxCasa'], t: 'A rede caiu: em instantes o inversor se desliga dela e a bateria (e os painéis, de dia) mantêm ligadas as cargas essenciais.' },
+};
+function modo(m) {
+  document.querySelectorAll('.modos button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  ['fxSol', 'fxCasa', 'fxBat', 'fxRede'].forEach(id => el(id).classList.toggle('on', MODOS[m].on.includes(id)));
+  el('txRede').textContent = m === 'falta' ? 'Sem rede' : 'Rede';
+  el('fxTxt').textContent = MODOS[m].t;
+}
+document.querySelectorAll('.modos button').forEach(b => b.addEventListener('click', () => modo(b.dataset.m)));
+modo('dia');
+// formulário → WhatsApp com os dados prontos
+el('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const nome = el('fNome').value.trim(), cid = el('fCidade').value.trim(), ct = el('fConta').value.trim();
+  const txt = `Olá! Sou ${nome}, de ${cid}.` + (ct ? ` Minha conta de luz é de cerca de R$ ${ct} por mês.` : '') + ' Quero uma proposta de energia solar.';
+  const ok = el('ok'); ok.hidden = false;
+  ok.innerHTML = 'Pronto. <a href="' + WA + '?text=' + encodeURIComponent(txt) + '">Toque aqui para abrir o WhatsApp</a> e enviar a mensagem.';
+});
+}
+</script>
+
+</body></html>
