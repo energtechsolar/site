@@ -245,7 +245,7 @@ footer b{color:#fff}
       <div><b id="vArea"></b><span>de telhado</span></div>
     </div>
     <a class="btn btn-sol" id="simWa" href="https://wa.me/5549991825362">Quero a proposta com esses números</a>
-    <p class="obs">Estimativa com tarifas Celesc 2026 e sistema instalado junto ao consumo: a conta com solar inclui a taxa mínima do seu padrão, o uso da rede sobre a energia compensada e a iluminação pública. Não inclui reajustes da tarifa, que aumentam a economia.</p>
+    <p class="obs">Estimativa já com as regras de 2027 e tarifas Celesc 2026, com o sistema instalado junto ao consumo: a conta com solar inclui a taxa mínima do seu padrão ou o uso da rede (Fio B), o que for maior, a nova taxa ECR sobre a energia compensada e a iluminação pública. Não inclui reajustes da tarifa, que aumentam a economia.</p>
   </div>
 </div></section>
 
@@ -335,7 +335,7 @@ footer b{color:#fff}
     <details><summary>Como o sistema funciona?</summary><p>Durante o dia, os painéis geram energia e a casa usa na hora o que precisa. O que sobra vai para a rede da distribuidora e vira créditos na sua conta, que podem ser usados em até 5 anos: à noite, em dias nublados e nos meses de menos sol.</p></details>
     <details><summary>Quando falta energia, o sistema continua funcionando?</summary><p>No sistema ligado à rede, não. Quando a luz da distribuidora cai, o inversor desliga sozinho em segundos. É uma proteção obrigatória, para não mandar energia para a rede enquanto os eletricistas trabalham nela. Quando a luz volta, o sistema religa automaticamente. Para ter energia mesmo na falta da rede, existe o sistema híbrido, com baterias, que também projetamos e instalamos.</p></details>
     <details><summary>Atendem propriedade rural?</summary><p>Sim: aviários, suinocultura, ordenha e irrigação, com projeto conforme a classe rural da sua fatura. Para agricultores familiares enquadrados no Pronaf, o Pronaf Bioeconomia financia energia solar com juros de até 2% ao ano e até 10 anos para pagar, com carência de até 3 anos, até R$ 250 mil. As condições dependem do enquadramento e da aprovação do banco; ajudamos você com a documentação.</p></details>
-    <details><summary>A conta zera de vez?</summary><p>Fica uma parte pequena: a taxa mínima da distribuidora e encargos de uso da rede. A proposta mostra esse valor em reais antes de você decidir.</p></details>
+    <details><summary>A conta zera de vez?</summary><p>Fica uma parte pequena: a taxa mínima da distribuidora (ou o uso da rede, o que for maior), a iluminação pública e, a partir de 2027, a nova taxa ECR sobre a energia compensada. A proposta e o simulador acima já consideram essas regras e mostram o valor em reais antes de você decidir.</p></details>
     <details><summary>Quem faz a instalação?</summary><p>Equipe própria da Energtech, com engenheiro eletricista responsável (CREA-SC 171497-7) em todos os projetos.</p></details>
   </div>
 </div></section>
@@ -395,15 +395,16 @@ addEventListener('scroll', pintar, { passive: true }); pintar();
 const el = id => document.getElementById(id);
 const conta = el('conta');
 function simular() {
-  // calibrado com faturas Celesc 2026 (bifásico residencial e monofásico rural, geração junto à carga):
-  // tarifa cheia com tributos ≈ R$ 0,85/kWh; com solar paga a taxa mínima (30/50/100 kWh) cheia,
-  // o uso da rede (Fio B) ≈ R$ 0,07 por kWh compensado e a iluminação pública
-  const TARIFA = 0.85, FIOB = 0.07;
+  // regras de 2027 (Lei 15.269/2025, GD II), calibrado com faturas Celesc 2026:
+  // tarifa cheia com tributos ≈ R$ 0,85/kWh; ~30% do consumo é usado na hora em que gera (não passa pela rede);
+  // sobre a energia compensada paga o maior entre a taxa mínima (30/50/100 kWh) e o Fio B 75% (≈ R$ 0,185/kWh),
+  // mais a nova taxa ECR (≈ R$ 0,224/kWh, estimativa conservadora) e a iluminação pública
+  const TARIFA = 0.85, FIOB = 0.185, ECR = 0.224, AUTO = 0.30;
   const disp = +(document.querySelector('input[name=padrao]:checked') || { value: 50 }).value;
   const cosip = Math.max(0, Math.min(200, parseFloat(String(el('cosip').value).replace(',', '.')) || 0));
   const v = +conta.value, kwh = Math.max(0, v - cosip) / TARIFA;
-  const comp = Math.max(0, kwh - disp);
-  const depois = Math.min(v, disp * TARIFA + comp * FIOB + cosip), eco = v - depois;
+  const comp = kwh * (1 - AUTO);
+  const depois = Math.min(v, Math.max(disp * TARIFA, comp * FIOB) + comp * ECR + cosip), eco = v - depois;
   const kwp = kwh / 118, mods = Math.ceil(kwp * 1000 / 620), area = mods * 2.8;
   conta.style.setProperty('--p', ((v - 150) / (3000 - 150) * 100) + '%');
   el('contaTxt').textContent = R(v);
