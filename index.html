@@ -396,10 +396,10 @@ const el = id => document.getElementById(id);
 const conta = el('conta');
 function simular() {
   // regras de 2027 (Lei 15.269/2025, GD II), calibrado com faturas Celesc 2026:
-  // tarifa cheia com tributos ≈ R$ 0,85/kWh; ~30% do consumo é usado na hora em que gera (não passa pela rede);
+  // tarifa cheia com tributos ≈ R$ 0,89/kWh (mesma do CRM); ~30% do consumo é usado na hora em que gera (não passa pela rede);
   // sobre a energia compensada paga o maior entre a taxa mínima (30/50/100 kWh) e o Fio B 75% (≈ R$ 0,185/kWh),
   // mais a nova taxa ECR (≈ R$ 0,224/kWh, estimativa conservadora) e a iluminação pública
-  const TARIFA = 0.85, FIOB = 0.185, ECR = 0.224, AUTO = 0.30;
+  const TARIFA = 0.89, FIOB = 0.185, ECR = 0.224, AUTO = 0.30;
   const disp = +(document.querySelector('input[name=padrao]:checked') || { value: 50 }).value;
   const cosip = Math.max(0, Math.min(200, parseFloat(String(el('cosip').value).replace(',', '.')) || 0));
   const v = +conta.value, kwh = Math.max(0, v - cosip) / TARIFA;
